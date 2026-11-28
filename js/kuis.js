@@ -1,3 +1,7 @@
+if (!AnakAman.requireAssessment()) {
+    throw new Error("Akses kuis membutuhkan sesi dan penilaian awal.");
+}
+
 const daftarSoal = [
     {
         kategori: "Game Online",
@@ -262,12 +266,16 @@ function tampilkanHasil() {
     document.getElementById("resultMessage").textContent = pesan;
     document.getElementById("recommendationText").textContent = rekomendasi;
 
-    localStorage.setItem("anakaman_kuis", JSON.stringify({
+    AnakAman.setUserData("kuis", {
         skor: skor,
         benar: jumlahBenar,
         salah: salah,
         tanggal: new Date().toISOString()
-    }));
+    });
+    AnakAman.addActivity(
+        "kuis",
+        `Menyelesaikan kuis dengan nilai ${skor}/100`
+    );
 }
 
 function ulangiKuis() {

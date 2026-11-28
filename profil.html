@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Saya | AnakAman</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar dashboard-navbar">
+    <a href="dashboard.html" class="logo">
+      <span class="logo-icon">A</span>AnakAman
+    </a>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="materi.html">Materi</a>
+      <a href="checklist.html">Checklist</a>
+      <a href="kuis.html">Kuis</a>
+    </nav>
+    <a href="profil.html" class="profile-nav-link active" aria-current="page">
+      <svg class="profile-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"></circle>
+        <circle cx="12" cy="9" r="3"></circle>
+        <path d="M6.5 19c.8-2.8 2.7-4.3 5.5-4.3s4.7 1.5 5.5 4.3"></path>
+      </svg>
+      <span>Profil</span>
+    </a>
+  </header>
+
+  <main class="dashboard-page profile-page">
+    <section class="profile-heading">
+      <span class="section-label">AKUN ANAKAMAN</span>
+      <h1>Profil Saya</h1>
+      <p>Kelola informasi akun dan lihat ringkasan aktivitas keamanan digital keluarga.</p>
+    </section>
+
+    <p id="profileMessage" class="profile-message" role="status" aria-live="polite" hidden></p>
+
+    <section class="profile-card profile-account-card" aria-labelledby="accountHeading">
+      <div class="profile-avatar" id="profileAvatar" aria-hidden="true">?</div>
+      <div class="profile-account-info">
+        <h2 id="accountHeading">Informasi Pengguna</h2>
+        <strong id="profileName">Memuat profil...</strong>
+        <span id="profileEmail"></span>
+        <span class="profile-role" id="profileRole"></span>
+        <small id="profileJoined"></small>
+      </div>
+    </section>
+
+    <section class="profile-card" aria-labelledby="profileSettingsHeading">
+      <div class="profile-section-heading">
+        <h2 id="profileSettingsHeading">Pengaturan Akun</h2>
+        <p>Perbarui nama dan email yang terhubung dengan akun Anda.</p>
+      </div>
+
+      <form id="profileForm" class="profile-form">
+        <div class="auth-field">
+          <label for="profileNameInput">Nama lengkap</label>
+          <input type="text" id="profileNameInput" autocomplete="name" required>
+        </div>
+        <div class="auth-field">
+          <label for="profileEmailInput">Email</label>
+          <input type="email" id="profileEmailInput" autocomplete="email" required>
+        </div>
+        <button type="submit" class="btn-primary">Simpan Profil</button>
+      </form>
+
+      <div class="profile-password-section">
+        <div class="profile-section-heading">
+          <h3>Ubah Password</h3>
+          <p>Masukkan password saat ini untuk mengatur password baru.</p>
+        </div>
+        <form id="passwordForm" class="profile-form">
+          <div class="auth-field">
+            <label for="currentPassword">Password saat ini</label>
+            <input type="password" id="currentPassword" autocomplete="current-password" required>
+          </div>
+          <div class="auth-field">
+            <label for="newPassword">Password baru</label>
+            <input type="password" id="newPassword" minlength="8" autocomplete="new-password" required>
+          </div>
+          <div class="auth-field">
+            <label for="confirmPassword">Konfirmasi password baru</label>
+            <input type="password" id="confirmPassword" minlength="8" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn-secondary">Ubah Password</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="profile-card" aria-labelledby="activityHeading">
+      <div class="profile-section-heading">
+        <h2 id="activityHeading">Ringkasan Aktivitas</h2>
+        <p>Ringkasan berdasarkan aktivitas yang tersimpan pada akun Anda.</p>
+      </div>
+      <div class="profile-activity-grid">
+        <article class="profile-activity-item">
+          <span>Penilaian Awal</span>
+          <strong id="profileAssessmentScore">Belum tersedia</strong>
+          <small id="profileAssessmentCategory"></small>
+        </article>
+        <article class="profile-activity-item">
+          <span>Progres Checklist</span>
+          <strong id="profileChecklistProgress">Belum tersedia</strong>
+          <small id="profileChecklistCount"></small>
+        </article>
+        <article class="profile-activity-item">
+          <span>Nilai Kuis Terakhir</span>
+          <strong id="profileQuizScore">Belum tersedia</strong>
+          <small id="profileQuizDate"></small>
+        </article>
+      </div>
+      <p id="profileActivityEmpty" class="profile-empty-activity" hidden>
+        Aktivitas belum tersedia. Selesaikan penilaian, checklist, atau kuis untuk melihat ringkasannya di sini.
+      </p>
+    </section>
+
+    <section class="profile-logout">
+      <div>
+        <h2>Keluar dari Akun</h2>
+        <p>Sesi login akan dihapus dari perangkat ini.</p>
+      </div>
+      <button type="button" id="logoutButton" class="profile-logout-button">Logout</button>
+    </section>
+  </main>
+
+  <footer>
+    <a href="dashboard.html" class="logo">
+      <span class="logo-icon">A</span>AnakAman
+    </a>
+    <p>Platform edukasi keamanan digital anak untuk orang tua.</p>
+    <span>© 2026 AnakAman. All rights reserved.</span>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/profil.js"></script>
+</body>
+</html>

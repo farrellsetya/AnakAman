@@ -12,20 +12,27 @@
 <body>
 
     <!-- Navbar -->
-    <header class="navbar">
-        <a href="index.html" class="logo">
+    <header class="navbar dashboard-navbar">
+        <a href="dashboard.html" class="logo">
             <span class="logo-icon">A</span>
             AnakAman
         </a>
 
         <nav>
-            <a href="index.html">Beranda</a>
+            <a href="dashboard.html">Dashboard</a>
             <a href="materi.html" class="active">Materi</a>
             <a href="checklist.html">Checklist</a>
             <a href="kuis.html">Kuis</a>
         </nav>
 
-        <a href="dashboard.html" class="nav-button">Dashboard</a>
+        <a href="profil.html" class="profile-nav-link">
+            <svg class="profile-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <circle cx="12" cy="9" r="3"></circle>
+                <path d="M6.5 19c.8-2.8 2.7-4.3 5.5-4.3s4.7 1.5 5.5 4.3"></path>
+            </svg>
+            <span>Profil</span>
+        </a>
     </header>
 
     <main>
@@ -64,7 +71,7 @@
                             Kenali risiko komunikasi dengan pemain tidak dikenal
                             dan cara mengajarkan anak menjaga diri.
                         </p>
-                        <button onclick="bukaMateri(1)">Pelajari Materi →</button>
+                        <button onclick="bukaMateri(1)">Pelajari Materi</button>
                     </div>
                 </article>
 
@@ -79,7 +86,7 @@
                             Memahami risiko konten yang tidak sesuai usia
                             dan cara membatasi tontonan anak.
                         </p>
-                        <button onclick="bukaMateri(2)">Pelajari Materi →</button>
+                        <button onclick="bukaMateri(2)">Pelajari Materi</button>
                     </div>
                 </article>
 
@@ -94,7 +101,7 @@
                             Ajarkan anak untuk tidak membagikan alamat,
                             nomor telepon, dan informasi pribadi.
                         </p>
-                        <button onclick="bukaMateri(3)">Pelajari Materi →</button>
+                        <button onclick="bukaMateri(3)">Pelajari Materi</button>
                     </div>
                 </article>
 
@@ -109,7 +116,7 @@
                             Kenali perubahan perilaku anak dan cara
                             memberikan pendampingan yang tepat.
                         </p>
-                        <button onclick="bukaMateri(4)">Pelajari Materi →</button>
+                        <button onclick="bukaMateri(4)">Pelajari Materi</button>
                     </div>
                 </article>
 
@@ -124,7 +131,7 @@
                             Kenali modus penipuan yang memanfaatkan
                             hadiah virtual dan transaksi game.
                         </p>
-                        <button onclick="bukaMateri(5)">Pelajari Materi →</button>
+                        <button onclick="bukaMateri(5)">Pelajari Materi</button>
                     </div>
                 </article>
 
@@ -139,7 +146,7 @@
                             Pelajari pengaturan privasi akun dan
                             batasan penggunaan media sosial.
                         </p>
-                        <button onclick="bukaMateri(6)">Pelajari Materi →</button>
+                        <button onclick="bukaMateri(6)">Pelajari Materi</button>
                     </div>
                 </article>
 
@@ -175,7 +182,7 @@
     </div>
 
     <footer>
-        <a href="index.html" class="logo">
+        <a href="dashboard.html" class="logo">
             <span class="logo-icon">A</span>
             AnakAman
         </a>
@@ -183,6 +190,7 @@
         <span>© 2026 AnakAman. All rights reserved.</span>
     </footer>
 
+    <script src="js/script.js"></script>
     <script src="js/materi.js"></script>
 </body>
 </html>

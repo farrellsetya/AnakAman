@@ -1,14 +1,18 @@
 
+if (!AnakAman.requireAssessment()) {
+    throw new Error("Akses checklist membutuhkan sesi dan penilaian awal.");
+}
+
 const checks = document.querySelectorAll(".security-check");
 
 const STORAGE_KEY = "anakaman_checklist";
 
 function ambilData() {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    return AnakAman.getUserData("checklist") || [];
 }
 
 function simpanData(data) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    AnakAman.setUserData("checklist", data);
 }
 
 function updateProgress() {
@@ -60,6 +64,11 @@ function selesaiChecklist() {
     const selesai = document.querySelectorAll(
         ".security-check:checked"
     ).length;
+
+    AnakAman.addActivity(
+        "checklist",
+        `${selesai} dari ${checks.length} langkah keamanan telah diselesaikan`
+    );
 
     alert(
         `Progres berhasil disimpan!\n\n` +

@@ -1,23 +1,15 @@
 // ================================
 // DASHBOARD ANAKAMAN
 // ================================
-
+if (!AnakAman.requireAssessment()) {
+    throw new Error("Dashboard membutuhkan sesi dan penilaian awal.");
+}
+const hasilPenilaianAwal = AnakAman.getUserData("penilaian");
 const TOTAL_CHECKLIST = 12;
 
-const checklistKey = "anakaman_checklist";
-const quizKey = "anakaman_kuis";
-
 // Mengambil data dari localStorage
-function ambilData(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key));
-  } catch (error) {
-    return null;
-  }
-}
-
-const dataChecklist = ambilData(checklistKey) || [];
-const dataKuis = ambilData(quizKey);
+const dataChecklist = AnakAman.getUserData("checklist") || [];
+const dataKuis = AnakAman.getUserData("kuis");
 
 // Menghitung progres checklist
 const jumlahChecklist = Array.isArray(dataChecklist)
@@ -167,6 +159,16 @@ function tampilkanKuis() {
 function tampilkanRekomendasi() {
   const wadah = document.getElementById("recommendationList");
   const rekomendasi = [];
+  const hasilAwal = AnakAman.getUserData("penilaian");
+
+  if (hasilAwal && hasilAwal.skor < 60) {
+    rekomendasi.push({
+      judul: "Tindak lanjuti hasil penilaian awal",
+      deskripsi: "Mulai dari langkah dasar keamanan perangkat, privasi akun, dan pendampingan aktivitas digital anak.",
+      link: "checklist.html",
+      tombol: "Mulai"
+    });
+  }
 
   if (persenChecklist < 100) {
     rekomendasi.push({
@@ -221,34 +223,19 @@ function tampilkanRekomendasi() {
 
 function tampilkanAktivitas() {
   const wadah = document.getElementById("activityList");
-  const aktivitas = [];
+  const aktivitas = AnakAman.getUserData("aktivitas") || [];
 
-  if (jumlahChecklist > 0) {
-    aktivitas.push({
-      judul: "Mengerjakan checklist keamanan",
-      waktu: `${jumlahChecklist} dari ${TOTAL_CHECKLIST} langkah telah diselesaikan`
-    });
-  }
-
-  if (sudahKuis) {
-    let tanggalKuis = "Tanggal tidak tersedia";
-
-    if (dataKuis.tanggal) {
-      const tanggal = new Date(dataKuis.tanggal);
-
-      if (!isNaN(tanggal.getTime())) {
-        tanggalKuis = tanggal.toLocaleDateString("id-ID", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        });
-      }
+  if (hasilPenilaianAwal) {
+    const penilaianSudahDicatat = aktivitas.some(
+      item => item.type === "penilaian"
+    );
+    if (!penilaianSudahDicatat) {
+      aktivitas.unshift({
+        type: "penilaian",
+        detail: `Menyelesaikan penilaian awal dengan skor ${hasilPenilaianAwal.skor}/100`,
+        tanggal: hasilPenilaianAwal.tanggal
+      });
     }
-
-    aktivitas.push({
-      judul: "Menyelesaikan kuis keamanan digital",
-      waktu: `Nilai ${skorKuis}/100 • ${tanggalKuis}`
-    });
   }
 
   if (aktivitas.length === 0) {
@@ -260,16 +247,65 @@ function tampilkanAktivitas() {
     return;
   }
 
-  wadah.innerHTML = aktivitas.map(item => `
-    <div class="activity-item">
-      <span class="activity-dot"></span>
-      <div>
-        <strong>${item.judul}</strong>
-        <span>${item.waktu}</span>
+  wadah.innerHTML = aktivitas.map(item => {
+    const judul = item.type === "penilaian"
+      ? "Menyelesaikan penilaian awal"
+      : item.type === "checklist"
+        ? "Memperbarui checklist keamanan"
+        : "Menyelesaikan kuis keamanan digital";
+    const tanggal = new Date(item.tanggal);
+    const waktu = isNaN(tanggal.getTime())
+      ? "Tanggal tidak tersedia"
+      : tanggal.toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+
+    return `
+      <div class="activity-item">
+        <span class="activity-dot"></span>
+        <div>
+          <strong>${judul}</strong>
+          <span>${item.detail || ""} • ${waktu}</span>
+        </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
+
+
+// MENAMPILKAN HASIL PENILAIAN AWAL
+function tampilkanPenilaianAwal() {
+    const data = AnakAman.getUserData("penilaian");
+
+    if (!data) return;
+
+    const scoreElement = document.getElementById("dashboardAssessmentScore");
+    const categoryElement = document.getElementById("dashboardAssessmentCategory");
+    const descriptionElement = document.getElementById("dashboardAssessmentDescription");
+    const dateElement = document.getElementById("dashboardAssessmentDate");
+
+    if (!scoreElement || !categoryElement || !descriptionElement || !dateElement) {
+        return;
+    }
+
+    scoreElement.textContent = data.skor;
+    categoryElement.textContent = data.kategori;
+
+    descriptionElement.textContent =
+        "Hasil ini menunjukkan kondisi awal keamanan digital keluarga berdasarkan jawaban yang diberikan.";
+
+    dateElement.textContent =
+        "Terakhir dinilai: " +
+        new Date(data.tanggal).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+tampilkanPenilaianAwal();
 
 
 // ================================
